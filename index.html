@@ -100,7 +100,8 @@
   .wi-detail{margin-top:10px;padding-top:10px;border-top:1px solid var(--border);display:none}
   .word-item.open .wi-detail{display:block}
   .wi-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-  /* compact mode = chips */
+  /* compact mode = chips, full width */
+  #list.wide{max-width:none;padding-left:28px;padding-right:28px}
   #wordList.compact{display:flex;flex-wrap:wrap;gap:8px}
   .chip{padding:8px 15px;background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--border);
         border-radius:10px;font-size:.9rem;font-weight:700;color:var(--accent2);cursor:pointer;transition:.15s}
@@ -408,6 +409,7 @@ document.getElementById("compactBtn").onclick=function(){
   compactMode=!compactMode;
   this.textContent=compactMode?"Full View":"Compact";
   this.classList.toggle("active", compactMode);
+  document.getElementById("list").classList.toggle("wide", compactMode);
   renderList();
 };
 
